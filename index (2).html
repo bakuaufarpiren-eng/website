@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORVUS — Discover Your Next Anime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   CORVUS — Design System
+   ============================================= */
+:root {
+  --primary: #F47C20;
+  --primary-light: #FDBA74;
+  --accent: #FFE8CC;
+  --bg: #181818;
+  --surface: #242424;
+  --card: #2E2E2E;
+  --text: #F8F7F4;
+  --muted: #B5B5B5;
+  --border: rgba(244,124,32,0.15);
+  --hover: rgba(244,124,32,0.25);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.raven-icon { width: 1em; height: 1em; vertical-align: -0.15em; display: inline-block; }
+.loading-mascot .raven-icon, .nav-mascot .raven-icon, .about-mascot-large .raven-icon { width: 100%; height: 100%; }
+.raven-icon-sm { display:inline-flex; width:14px; height:14px; }
+.raven-icon-sm .raven-icon { width:14px; height:14px; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =============================================
+   DISPLAY FONT — Blow Grafo (Google Fonts fallback)
+   We use a stylized CSS approach for the logo
+   ============================================= */
+.display-font {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* =============================================
+   LOADING SCREEN
+   ============================================= */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loading-screen.hidden { opacity: 0; visibility: hidden; }
+
+.loading-mascot {
+  font-size: 64px;
+  animation: loadingBounce 1s ease-in-out infinite;
+}
+.loading-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 4px;
+  margin-top: 16px;
+}
+.loading-bar {
+  width: 200px;
+  height: 4px;
+  background: var(--surface);
+  border-radius: 99px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 99px;
+  animation: loadingFill 1.8s ease forwards;
+}
+@keyframes loadingBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes loadingFill {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 5%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(24,24,24,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+nav.scrolled {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-mascot {
+  width: 38px;
+  height: 38px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.nav-brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary);
+  background: var(--hover);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-search-btn, .watchlist-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-search-btn:hover, .watchlist-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--hover);
+}
+.watchlist-badge {
+  background: var(--primary);
+  color: white;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  font-weight: 700;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 99px;
+  transition: all 0.3s;
+}
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  min-height: 100vh;
+  padding: 100px 5% 60px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(244,124,32,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(244,124,32,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--primary-light);
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease both;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.6s 0.15s ease both;
+}
+.hero-title .highlight {
+  color: var(--primary);
+  position: relative;
+}
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.6s 0.25s ease both;
+}
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+  animation: fadeInUp 0.6s 0.35s ease both;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: #e06810;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(244,124,32,0.35);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--hover);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s 0.45s ease both;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* Hero slideshow */
+.hero-slideshow {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-slideshow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, rgba(24,24,24,0.3) 60%, transparent 100%);
+  z-index: 2;
+}
+.hero-slideshow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(24,24,24,0.4) 0%, transparent 30%, transparent 70%, rgba(24,24,24,0.6) 100%);
+  z-index: 2;
+}
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.slide-img.active { opacity: 1; }
+.hero-blur-layer {
+  position: absolute;
+  inset: -30px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px);
+  opacity: 0.35;
+  transition: background-image 1.2s ease, opacity 1.2s ease;
+  z-index: 0;
+}
+.slide-img-placeholder { display: none; }
+
+/* =============================================
+   SEARCH BAR
+   ============================================= */
+.search-section {
+  padding: 0 5% 60px;
+  position: relative;
+  z-index: 10;
+}
+.search-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 16px 24px 16px 56px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s;
+  outline: none;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(244,124,32,0.12);
+}
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-height: 400px;
+  overflow-y: auto;
+  display: none;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.search-results.open { display: block; }
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid var(--border);
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--hover); }
+.search-result-thumb {
+  width: 40px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--card);
+  flex-shrink: 0;
+}
+.search-result-info { flex: 1; }
+.search-result-title { font-weight: 600; font-size: 0.9rem; }
+.search-result-meta { color: var(--muted); font-size: 0.78rem; }
+
+/* =============================================
+   SECTION COMMONS
+   ============================================= */
+section { padding: 80px 5%; }
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-eyebrow {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.section-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   FILTER TABS
+   ============================================= */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+.filter-tab {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-tab:hover, .filter-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* =============================================
+   ANIME CARDS GRID
+   ============================================= */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.anime-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  animation: fadeInUp 0.5s ease both;
+}
+.anime-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(244,124,32,0.4);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(244,124,32,0.1);
+}
+.card-poster-wrap {
+  width: 100%;
+  aspect-ratio: 2/3;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+.card-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25,0.8,0.25,1);
+}
+.anime-card:hover .card-poster { transform: scale(1.08); }
+.card-poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: linear-gradient(135deg, var(--surface), var(--card));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+.card-poster-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 65%;
+  background: linear-gradient(to top, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0.55) 45%, transparent 100%);
+  pointer-events: none;
+}
+.card-poster-glass {
+  position: absolute;
+  left: 8px; right: 8px; bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(24,24,24,0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.card-poster-glass .pg-genre {
+  background: rgba(244,124,32,0.25);
+  color: var(--primary-light);
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 0.65rem;
+}
+.card-poster-glass .pg-rec {
+  margin-left: auto;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.card-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.badge-rating {
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  color: #FFD700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.card-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: all 0.25s;
+}
+.anime-card:hover .card-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+.card-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.card-action-btn:hover { background: var(--primary); }
+.card-action-btn.active { background: var(--primary); color: white; }
+
+.card-info {
+  padding: 12px 14px;
+}
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card-genre-tag {
+  background: var(--hover);
+  color: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+.card-rec-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* =============================================
+   RECOMMENDATION QUIZ
+   ============================================= */
+.quiz-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.quiz-section::before, .battle-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--section-bg, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  filter: blur(4px) saturate(0.6);
+  z-index: 0;
+}
+.quiz-section > *, .battle-section > * { position: relative; z-index: 1; }
+.quiz-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.quiz-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 40px;
+  border: 1px solid var(--border);
+}
+.quiz-step { display: none; }
+.quiz-step.active { display: block; }
+.quiz-question {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.quiz-option {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s;
+}
+.quiz-option:hover {
+  border-color: var(--primary);
+  background: var(--hover);
+}
+.quiz-option.selected {
+  border-color: var(--primary);
+  background: var(--hover);
+  color: var(--primary);
+}
+.quiz-progress {
+  height: 4px;
+  background: var(--surface);
+  border-radius: 99px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-step-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.quiz-results {
+  display: none;
+}
+.quiz-results.visible { display: block; }
+.quiz-results-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.quiz-results-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* =============================================
+   ANIME BATTLE
+   ============================================= */
+.battle-section {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.battle-arena {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.battle-selectors {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+.battle-slot {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.battle-slot.has-anime { border-color: rgba(244,124,32,0.4); }
+.battle-select {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  color: var(--text);
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  outline: none;
+  border-bottom: 1px solid var(--border);
+}
+.battle-select option { background: var(--surface); }
+.battle-card-preview {
+  padding: 20px;
+  display: none;
+}
+.battle-card-preview.visible { display: block; }
+.battle-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin-bottom: 14px;
+  transition: transform 0.4s ease;
+}
+.battle-poster:hover { transform: scale(1.03); }
+.battle-anime-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.battle-stats { display: flex; flex-direction: column; gap: 8px; }
+.battle-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.battle-stat-label { color: var(--muted); }
+.battle-stat-value { font-weight: 600; color: var(--text); }
+.battle-stat-value.winner { color: var(--primary); }
+
+.battle-vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 60px;
+}
+.vs-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 0 24px rgba(244,124,32,0.4);
+}
+.btn-battle {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  white-space: nowrap;
+}
+.btn-battle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(244,124,32,0.35);
+}
+
+.battle-result {
+  display: none;
+  text-align: center;
+  padding: 32px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(244,124,32,0.3);
+  margin-top: 24px;
+  animation: fadeInUp 0.4s ease;
+}
+.battle-result.visible { display: block; }
+.battle-winner-label {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.battle-winner-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.battle-winner-sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.crown { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+/* =============================================
+   HIDDEN GEMS
+   ============================================= */
+.gems-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.gems-carousel-wrapper {
+  position: relative;
+}
+.gems-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.gems-carousel::-webkit-scrollbar { height: 4px; }
+.gems-carousel::-webkit-scrollbar-track { background: transparent; }
+.gems-carousel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+.gem-card {
+  flex-shrink: 0;
+  width: 200px;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  scroll-snap-align: start;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.gem-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(244,124,32,0.4);
+  box-shadow: var(--shadow-card);
+}
+.gem-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.gem-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25,0.8,0.25,1);
+}
+.gem-card:hover .gem-poster img { transform: scale(1.08); }
+.gem-poster::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 55%;
+  background: linear-gradient(to top, rgba(20,20,20,0.9), transparent);
+  pointer-events: none;
+}
+.gem-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(135deg, #7B4FCC, #9B6FEE);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.gem-score {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.75);
+  color: #B8A9FF;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.gem-info {
+  padding: 14px;
+}
+.gem-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gem-genre {
+  color: var(--muted);
+  font-size: 0.72rem;
+  margin-bottom: 6px;
+}
+.gem-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gems-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.gems-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gems-nav-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* =============================================
+   WATCHLIST PANEL
+   ============================================= */
+.watchlist-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+.watchlist-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.watchlist-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 95vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.watchlist-overlay.open .watchlist-panel {
+  transform: translateX(0);
+}
+.watchlist-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.watchlist-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.close-btn:hover { color: var(--text); }
+
+.watchlist-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.watchlist-tab {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 12px 16px 12px 0;
+  cursor: pointer;
+  margin-right: 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.watchlist-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.watchlist-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+}
+.watchlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.watchlist-item:last-child { border-bottom: none; }
+.watchlist-thumb {
+  width: 40px;
+  height: 56px;
+  border-radius: 8px;
+  background: var(--card);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.community-pick-thumb {
+  width: 32px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.watchlist-info { flex: 1; min-width: 0; }
+.watchlist-item-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.watchlist-item-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.watchlist-remove {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.watchlist-remove:hover { color: #ef4444; }
+.watchlist-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--muted);
+}
+.watchlist-empty-icon { font-size: 48px; margin-bottom: 12px; }
+.watchlist-empty-text { font-size: 0.9rem; }
+
+/* =============================================
+   ANIME MODAL
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow);
+}
+.modal-overlay.open .modal {
+  transform: scale(1) translateY(0);
+}
+.modal-cover {
+  width: 100%;
+  height: 280px;
+  background: var(--surface) center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+.modal-cover::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: inherit;
+  filter: blur(30px) brightness(0.6);
+  z-index: 0;
+}
+.modal-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+.modal-cover-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(24,24,24,0.25) 0%, rgba(24,24,24,0.35) 50%, var(--surface) 100%);
+  z-index: 2;
+}
+.modal-cover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--surface), transparent);
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(0,0,0,0.9); }
+.modal-body { padding: 24px 28px 32px; }
+.modal-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.modal-jp-title {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+.modal-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.modal-tag {
+  background: var(--hover);
+  color: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+.modal-stat { text-align: center; }
+.modal-stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.modal-stat-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.modal-synopsis {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =============================================
+   COMMUNITY SECTION
+   ============================================= */
+.community-section {
+  background: var(--bg);
+}
+.community-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+}
+.community-reviews { display: flex; flex-direction: column; gap: 16px; }
+.review-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.review-card:hover { border-color: rgba(244,124,32,0.3); }
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.reviewer-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.reviewer-name { font-weight: 600; font-size: 0.9rem; }
+.review-anime { color: var(--muted); font-size: 0.78rem; }
+.review-stars { color: #FFD700; font-size: 0.78rem; letter-spacing: 1px; }
+.review-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.community-sidebar { display: flex; flex-direction: column; gap: 20px; }
+.sidebar-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+.sidebar-card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.trending-item:last-child { border-bottom: none; }
+.trending-rank {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  width: 20px;
+}
+.trending-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  flex: 1;
+}
+.trending-badge {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--hover);
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 60px 5% 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand-desc {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-top: 14px;
+  max-width: 280px;
+}
+.footer-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary); }
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.social-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-copy {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.footer-copy a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* =============================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   TOAST NOTIFICATIONS
+   ============================================= */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 400;
+}
+.toast {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  animation: toastIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* =============================================
+   MOBILE NAV MENU
+   ============================================= */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 5% 40px;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+.mobile-nav-link:hover { color: var(--primary); }
+
+/* =============================================
+   ABOUT SECTION
+   ============================================= */
+.about-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.about-mascot-large {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 40% 40%, rgba(244,124,32,0.15), transparent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  border: 2px solid var(--border);
+}
+.about-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.about-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.about-features { display: flex; flex-direction: column; gap: 12px; }
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.about-feature-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 1024px) {
+  .community-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-mascot-large { margin-bottom: 32px; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-actions { display: none; }
+  .hamburger { display: flex; }
+  .hero-slideshow { display: none; }
+  .hero-content { max-width: 100%; }
+  .hero-title { font-size: 2rem; }
+  .hero-stats { gap: 20px; }
+  .battle-selectors { grid-template-columns: 1fr; }
+  .battle-vs { flex-direction: row; padding-top: 0; padding: 16px 0; }
+  .modal-stats { grid-template-columns: repeat(2,1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  section { padding: 60px 5%; }
+  .quiz-card { padding: 24px; }
+  .anime-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+}
+@media (max-width: 480px) {
+  .anime-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { gap: 16px; }
+  .stat-number { font-size: 1.3rem; }
+}
+
+/* =============================================
+   GENRES SECTION
+   ============================================= */
+.genres-section { background: var(--bg); }
+.genres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+.genre-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 24px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.genre-card:hover {
+  border-color: rgba(244,124,32,0.4);
+  background: var(--hover);
+  transform: translateY(-4px);
+}
+.genre-icon { font-size: 2rem; margin-bottom: 10px; }
+.genre-name { font-weight: 600; font-size: 0.88rem; }
+.genre-count { color: var(--muted); font-size: 0.72rem; margin-top: 4px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-mascot"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></div>
+  <div class="loading-title">CORVUS</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" class="mobile-nav-link" onclick="closeMenu()">Home</a>
+  <a href="#anime" class="mobile-nav-link" onclick="closeMenu()">Anime</a>
+  <a href="#genres" class="mobile-nav-link" onclick="closeMenu()">Genres</a>
+  <a href="#battle" class="mobile-nav-link" onclick="closeMenu()">Anime Battle</a>
+  <a href="#gems" class="mobile-nav-link" onclick="closeMenu()">Hidden Gems</a>
+  <a href="#watchlist-section" class="mobile-nav-link" onclick="closeMenu()">Watchlist</a>
+  <a href="#community" class="mobile-nav-link" onclick="closeMenu()">Community</a>
+  <a href="#about" class="mobile-nav-link" onclick="closeMenu()">About</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-mascot"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></div>
+    <span class="nav-brand">CORVUS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#anime">Anime</a></li>
+    <li><a href="#genres">Genres</a></li>
+    <li><a href="#battle">Battle</a></li>
+    <li><a href="#gems">Hidden Gems</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-search-btn" onclick="focusSearch()">🔍 Search</button>
+    <button class="watchlist-btn" onclick="openWatchlist()">
+      📚 Watchlist <span class="watchlist-badge" id="watchlistBadge">0</span>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg> Your Anime Companion</div>
+    <h1 class="hero-title display-font">
+      DISCOVER YOUR NEXT<br><span class="highlight">FAVORITE ANIME</span>
+    </h1>
+    <p class="hero-subtitle">
+      Personalized recommendations, curated collections, hidden gems, and top-rated anime selected for every mood.
+    </p>
+    <div class="hero-buttons">
+      <a href="#quiz" class="btn-primary">✨ Start Discovering</a>
+      <a href="#anime" class="btn-secondary">🎬 Browse Anime</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">120+</div>
+        <div class="stat-label">Anime</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">18</div>
+        <div class="stat-label">Genres</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20</div>
+        <div class="stat-label">Hidden Gems</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <!-- Slideshow -->
+  <div class="hero-blur-layer" id="heroBlurLayer"></div>
+  <div class="hero-slideshow" id="heroSlideshow">
+    <img class="slide-img active" data-slide="0" src="" alt="Frieren">
+    <img class="slide-img" data-slide="1" src="" alt="Attack on Titan">
+    <img class="slide-img" data-slide="2" src="" alt="Fullmetal Alchemist Brotherhood">
+    <img class="slide-img" data-slide="3" src="" alt="Steins;Gate">
+    <img class="slide-img" data-slide="4" src="" alt="Violet Evergarden">
+    <img class="slide-img" data-slide="5" src="" alt="Your Name">
+    <img class="slide-img" data-slide="6" src="" alt="Demon Slayer">
+    <img class="slide-img" data-slide="7" src="" alt="Jujutsu Kaisen">
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section" id="searchSection">
+  <div class="search-wrapper">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      class="search-input"
+      id="searchInput"
+      placeholder="Search anime by title, genre, or keyword..."
+      oninput="handleSearch(this.value)"
+      autocomplete="off"
+    >
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ANIME BROWSE -->
+<section id="anime">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Browse Collection</div>
+    <h2 class="section-title display-font">Explore Anime</h2>
+    <p class="section-subtitle">Discover top-rated titles across every genre and mood</p>
+  </div>
+  <div class="filter-tabs reveal" id="filterTabs">
+    <button class="filter-tab active" onclick="filterAnime('all', this)">All</button>
+    <button class="filter-tab" onclick="filterAnime('Action', this)">⚔️ Action</button>
+    <button class="filter-tab" onclick="filterAnime('Fantasy', this)">🔮 Fantasy</button>
+    <button class="filter-tab" onclick="filterAnime('Romance', this)">💕 Romance</button>
+    <button class="filter-tab" onclick="filterAnime('Comedy', this)">😄 Comedy</button>
+    <button class="filter-tab" onclick="filterAnime('Drama', this)">🎭 Drama</button>
+    <button class="filter-tab" onclick="filterAnime('Sci-Fi', this)">🚀 Sci-Fi</button>
+    <button class="filter-tab" onclick="filterAnime('Mystery', this)">🔍 Mystery</button>
+    <button class="filter-tab" onclick="filterAnime('Isekai', this)">🌀 Isekai</button>
+    <button class="filter-tab" onclick="filterAnime('Sports', this)">🏆 Sports</button>
+    <button class="filter-tab" onclick="filterAnime('Slice of Life', this)">🌸 Slice of Life</button>
+  </div>
+  <div class="anime-grid" id="animeGrid"></div>
+</section>
+
+<!-- GENRES -->
+<section class="genres-section" id="genres">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Explore by Genre</div>
+    <h2 class="section-title display-font">All Genres</h2>
+    <p class="section-subtitle">Find anime that matches exactly what you're in the mood for</p>
+  </div>
+  <div class="genres-grid reveal" id="genresGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Personalized For You</div>
+    <h2 class="section-title display-font">Find Your Next Anime</h2>
+    <p class="section-subtitle">Answer a few questions and let Corvus find the perfect anime for you</p>
+  </div>
+  <div class="quiz-container reveal">
+    <div class="quiz-card">
+      <!-- Quiz Steps -->
+      <div id="quizContent">
+        <div class="quiz-progress">
+          <div class="quiz-progress-fill" id="quizProgress" style="width:33%"></div>
+        </div>
+        <div class="quiz-step active" id="step1">
+          <div class="quiz-question">🎭 What's your mood right now?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="selectQuiz(this,'mood','Excited')">⚡ Excited</button>
+            <button class="quiz-option" onclick="selectQuiz(this,'mood','Relaxed')">😌 Relaxed</button>
+            <button class="quiz-option" onclick="selectQuiz(this,'mood','Emotional')">💙 Emotional</button>
+            <button class="quiz-option" onclick="selectQuiz(this,'mood','Curious')">🤔 Curious</button>
+          </div>
+          <div class="quiz-nav">
+            <span class="quiz-step-label">Step 1 of 3</span>
+            <button class="btn-primary" onclick="nextQuizStep(2)">Next →</button>
+          </div>
+        </div>
+        <div class="quiz-step" id="step2">
+          <div class="quiz-question">⏱️ How long do you want to watch?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="selectQuiz(this,'length','Short')">🎯 Short (1-13 eps)</button>
+            <button class="quiz-option" onclick="selectQuiz(this,'length','Medium')">📺 Medium (14-26 eps)</button>
+            <button class="quiz-option" onclick="selectQuiz(this,'length','Long')">🗺️ Long (27+ eps)</button>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-secondary" onclick="nextQuizStep(1)">← Back</button>
+            <span class="quiz-step-label">Step 2 of 3</span>
+            <button class="btn-primary" onclick="nextQuizStep(3)">Next →</button>
+          </div>
+        </div>
+        <div class="quiz-step" id="step3">
+          <div class="quiz-question">🎨 Pick your favorite genres (select up to 3)</div>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Action')">⚔️ Action</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Fantasy')">🔮 Fantasy</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Romance')">💕 Romance</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Comedy')">😄 Comedy</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Sci-Fi')">🚀 Sci-Fi</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Adventure')">🌍 Adventure</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Drama')">🎭 Drama</button>
+            <button class="quiz-option" onclick="selectQuizMulti(this,'genre','Sports')">🏆 Sports</button>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-secondary" onclick="nextQuizStep(2)">← Back</button>
+            <span class="quiz-step-label">Step 3 of 3</span>
+            <button class="btn-primary" onclick="generateQuizResults()">✨ Find My Anime</button>
+          </div>
+        </div>
+      </div>
+      <!-- Quiz Results -->
+      <div class="quiz-results" id="quizResults">
+        <div class="quiz-results-title">🎉 Corvus recommends for you!</div>
+        <div class="quiz-results-sub">Based on your mood and preferences, here are your perfect picks:</div>
+        <div class="anime-grid" id="quizResultsGrid" style="margin-bottom:24px;"></div>
+        <button class="btn-secondary" onclick="resetQuiz()">🔄 Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BATTLE -->
+<section class="battle-section" id="battle">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">⚔️ Head To Head</div>
+    <h2 class="section-title display-font">Anime Battle</h2>
+    <p class="section-subtitle">Compare any two anime and let Corvus pick the winner</p>
+  </div>
+  <div class="battle-arena reveal">
+    <div class="battle-selectors">
+      <div class="battle-slot" id="battleSlot1">
+        <select class="battle-select" onchange="selectBattleAnime(1, this.value)">
+          <option value="">Choose Anime 1...</option>
+        </select>
+        <div class="battle-card-preview" id="battlePreview1"></div>
+      </div>
+      <div class="battle-vs">
+        <div class="vs-circle">VS</div>
+        <button class="btn-battle" onclick="startBattle()">⚔️ Battle!</button>
+      </div>
+      <div class="battle-slot" id="battleSlot2">
+        <select class="battle-select" onchange="selectBattleAnime(2, this.value)">
+          <option value="">Choose Anime 2...</option>
+        </select>
+        <div class="battle-card-preview" id="battlePreview2"></div>
+      </div>
+    </div>
+    <div class="battle-result" id="battleResult"></div>
+  </div>
+</section>
+
+<!-- HIDDEN GEMS -->
+<section class="gems-section" id="gems">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">💎 Underrated Masterpieces</div>
+    <h2 class="section-title display-font">Hidden Gems</h2>
+    <p class="section-subtitle">Remarkable anime that deserve far more recognition</p>
+  </div>
+  <div class="gems-carousel-wrapper reveal">
+    <div class="gems-carousel" id="gemsCarousel"></div>
+  </div>
+  <div class="gems-nav">
+    <button class="gems-nav-btn" onclick="scrollGems(-1)">←</button>
+    <button class="gems-nav-btn" onclick="scrollGems(1)">→</button>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section" id="community">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">👥 Community</div>
+    <h2 class="section-title display-font">What Fans Say</h2>
+    <p class="section-subtitle">Reviews, picks, and discussions from the Corvus community</p>
+  </div>
+  <div class="community-grid reveal">
+    <div class="community-reviews" id="communityReviews"></div>
+    <div class="community-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">🔥 Trending Topics</div>
+        <div id="trendingTopics"></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">🏆 Community Picks</div>
+        <div id="communityPicks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="about-mascot-large"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow">About Corvus</div>
+      <h2 class="about-title display-font">Your Friendly<br><span style="color:var(--primary)">Anime Guide</span></h2>
+      <p class="about-text">
+        CORVUS is inspired by a clever raven — curious, knowledgeable, and always ready to help you discover your next favorite story. Like a raven holding a carrot of discovery and a book of knowledge, Corvus guides you through the vast world of anime.
+      </p>
+      <p class="about-text">
+        Whether you're a seasoned fan or just starting your journey, Corvus feels like a warm companion — never overwhelming, always helpful, always discovering.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🥕</div>
+          Discover hidden gems and overlooked masterpieces
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">📖</div>
+          Personalized recommendations for every mood
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">👥</div>
+          Join a warm, welcoming community of fans
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">⚔️</div>
+          Battle your favorites and find the best picks
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+        <div class="nav-mascot"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></div>
+        <span class="nav-brand">CORVUS</span>
+      </div>
+      <p class="footer-brand-desc">
+        Corvus helps anime fans discover their next favorite series through personalized recommendations, curated collections, and community ratings.
+      </p>
+      <div class="footer-social">
+        <a href="https://instagram.com/afprenn" target="_blank" class="social-btn" title="Instagram">📷</a>
+        <a href="#" class="social-btn" title="Twitter"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></a>
+        <a href="#" class="social-btn" title="Discord">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#anime">Browse Anime</a></li>
+        <li><a href="#genres">Genres</a></li>
+        <li><a href="#gems">Hidden Gems</a></li>
+        <li><a href="#battle">Anime Battle</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Features</div>
+      <ul class="footer-links">
+        <li><a href="#quiz">Recommendation Quiz</a></li>
+        <li><a href="#" onclick="openWatchlist()">Watchlist</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#about">About Corvus</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Genres</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="filterAnime('Action')">Action</a></li>
+        <li><a href="#" onclick="filterAnime('Fantasy')">Fantasy</a></li>
+        <li><a href="#" onclick="filterAnime('Romance')">Romance</a></li>
+        <li><a href="#" onclick="filterAnime('Isekai')">Isekai</a></li>
+        <li><a href="#" onclick="filterAnime('Sci-Fi')">Sci-Fi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Corvus. Created by <a href="https://instagram.com/afprenn" target="_blank">ER</a>.</div>
+    <div class="footer-copy" style="display:flex;align-items:center;gap:6px;">
+      <span class="raven-icon-sm"><svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg></span> Discover Your Next Anime
+    </div>
+  </div>
+</footer>
+
+<!-- WATCHLIST PANEL -->
+<div class="watchlist-overlay" id="watchlistOverlay" onclick="closeWatchlist(event)">
+  <div class="watchlist-panel">
+    <div class="watchlist-header">
+      <div class="watchlist-title">📚 My Watchlist</div>
+      <button class="close-btn" onclick="closeWatchlist()">✕</button>
+    </div>
+    <div class="watchlist-tabs">
+      <button class="watchlist-tab active" onclick="switchWatchlistTab(this,'watching')">Watching</button>
+      <button class="watchlist-tab" onclick="switchWatchlistTab(this,'completed')">Completed</button>
+      <button class="watchlist-tab" onclick="switchWatchlistTab(this,'planned')">Plan to Watch</button>
+    </div>
+    <div class="watchlist-content" id="watchlistContent"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="animeModal">
+    <div style="position:relative;">
+      <div class="modal-cover" id="modalCover" style="background-image:none;">
+        <img class="modal-cover-img" id="modalCoverImg" src="" alt="">
+        <div class="modal-cover-gradient"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// =============================================
+// IMAGE / COVER SYSTEM
+// =============================================
+const RAVEN_SVG_SM = '<svg class="raven-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#000" stroke="#F47C20" stroke-width="1.5" stroke-linejoin="round"><path d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/></svg>';
+
+const FALLBACK_COVER = 'data:image/svg+xml,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E2E2E"/>
+      <stop offset="1" stop-color="#181818"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <path fill="#000" stroke="#F47C20" stroke-width="3" stroke-linejoin="round" transform="translate(120,220) scale(2.4)" d="M32 6c-2 4-3 8-2 13-7-3-15-4-22-1 6 4 12 6 17 11-9 1-17 5-23 12 9-1 18-1 26 3-5 6-8 13-8 21 6-6 11-13 14-20 3 7 8 14 14 20 0-8-3-15-8-21 8-4 17-4 26-3-6-7-14-11-23-12 5-5 11-7 17-11-7-3-15-2-22 1 1-5 0-9-2-13z"/>
+  <text x="200" y="500" font-family="Poppins, sans-serif" font-size="28" font-weight="800" fill="#F47C20" text-anchor="middle" letter-spacing="4">CORVUS</text>
+</svg>`);
+
+const HERO_TITLES = ["Frieren: Beyond Journey's End","Attack on Titan","Fullmetal Alchemist: Brotherhood","Steins;Gate","Violet Evergarden","Your Name","Demon Slayer","Jujutsu Kaisen"];
+
+const imgCache = (() => { try { return JSON.parse(localStorage.getItem('corvusImgCache') || '{}'); } catch(e) { return {}; } })();
+function saveImgCache() { try { localStorage.setItem('corvusImgCache', JSON.stringify(imgCache)); } catch(e) {} }
+
+async function fetchCoverFor(item) {
+  const key = item.title;
+  if (imgCache[key]) return imgCache[key];
+  try {
+    const r = await fetch('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(item.title) + '&limit=1');
+    const j = await r.json();
+    const d = j && j.data && j.data[0];
+    const cover = (d && d.images && d.images.jpg && (d.images.jpg.large_image_url || d.images.jpg.image_url)) || FALLBACK_COVER;
+    const banner = (d && d.trailer && d.trailer.images && d.trailer.images.maximum_image_url) || cover;
+    const result = { cover, banner };
+    imgCache[key] = result;
+    saveImgCache();
+    return result;
+  } catch (e) {
+    return { cover: FALLBACK_COVER, banner: FALLBACK_COVER };
+  }
+}
+
+async function preloadCovers() {
+  let i = 0;
+  for (const a of animeDB) {
+    const { cover, banner } = await fetchCoverFor(a);
+    a.cover = cover; a.banner = banner;
+    i++;
+    if (i % 6 === 0) refreshAllCovers();
+    await new Promise(res => setTimeout(res, 280));
+  }
+  for (const g of hiddenGems) {
+    const found = animeDB.find(a => a.title.toLowerCase().includes(g.title.toLowerCase()) || g.title.toLowerCase().includes(a.title.toLowerCase()));
+    if (found) { g.cover = found.cover; g.banner = found.banner; }
+    else { const { cover, banner } = await fetchCoverFor(g); g.cover = cover; g.banner = banner; }
+  }
+  refreshAllCovers();
+}
+
+function refreshAllCovers() {
+  document.querySelectorAll('.lazy-cover').forEach(img => {
+    const id = img.dataset.id;
+    const a = animeDB.find(x => x.id == id);
+    if (a && a.cover && img.src !== a.cover) img.src = a.cover;
+  });
+  if (document.getElementById('gemsCarousel')) renderGems();
+  const quizBg = animeDB.find(a => a.id === 1);
+  const battleBg = animeDB.find(a => a.id === 3);
+  const qs = document.querySelector('.quiz-section');
+  const bs = document.querySelector('.battle-section');
+  if (qs && quizBg && quizBg.banner) qs.style.setProperty('--bg-img', `url(${quizBg.banner})`);
+  if (bs && battleBg && battleBg.banner) bs.style.setProperty('--bg-img', `url(${battleBg.banner})`);
+  document.querySelectorAll('.quiz-section, .battle-section').forEach(el => {
+    const v = getComputedStyle(el).getPropertyValue('--bg-img');
+    if (v && v.trim() !== '') {
+      el.style.setProperty('--section-bg', v);
+    }
+  });
+  const heroImgs = document.querySelectorAll('.slide-img');
+  const blurLayer = document.getElementById('heroBlurLayer');
+  HERO_TITLES.forEach((title, idx) => {
+    const found = animeDB.find(a => a.title.toLowerCase().includes(title.toLowerCase()) || title.toLowerCase().includes(a.title.toLowerCase()));
+    if (found && found.cover && heroImgs[idx] && heroImgs[idx].src !== found.cover) {
+      heroImgs[idx].src = found.banner || found.cover;
+      if (heroImgs[idx].classList.contains('active') && blurLayer) blurLayer.style.backgroundImage = `url(${heroImgs[idx].src})`;
+    }
+  });
+}
+
+// =============================================
+// ANIME DATABASE
+// =============================================
+const animeDB = [
+  { id:1, title:"Frieren: Beyond Journey's End", jp:"葬送のフリーレン", genre:"Fantasy", rating:9.4, episodes:28, status:"Finished", rec:98, emoji:"✨", synopsis:"An elven mage who outlives her companions must rediscover the value of life and connection in a world that has moved on without her.", cover:null, banner:null  },
+  { id:2, title:"Fullmetal Alchemist: Brotherhood", jp:"鋼の錬金術師 BROTHERHOOD", genre:"Action", rating:9.1, episodes:64, status:"Finished", rec:99, emoji:"⚗️", synopsis:"Two brothers use alchemy in their quest to restore their bodies, uncovering a vast government conspiracy.", cover:null, banner:null  },
+  { id:3, title:"Attack on Titan", jp:"進撃の巨人", genre:"Action", rating:9.0, episodes:87, status:"Finished", rec:97, emoji:"🏰", synopsis:"Humanity battles giant humanoid Titans behind massive walls in a desperate struggle for survival.", cover:null, banner:null  },
+  { id:4, title:"Steins;Gate", jp:"シュタインズ・ゲート", genre:"Sci-Fi", rating:9.1, episodes:24, status:"Finished", rec:97, emoji:"⏱️", synopsis:"A self-proclaimed mad scientist accidentally discovers time travel and faces the devastating consequences.", cover:null, banner:null  },
+  { id:5, title:"Hunter x Hunter", jp:"ハンター×ハンター", genre:"Action", rating:9.1, episodes:148, status:"Finished", rec:96, emoji:"🎯", synopsis:"A boy searches for his missing father among elite Hunters in a world full of danger and wonder.", cover:null, banner:null  },
+  { id:6, title:"Violet Evergarden", jp:"ヴァイオレット・エヴァーガーデン", genre:"Drama", rating:8.9, episodes:13, status:"Finished", rec:95, emoji:"💌", synopsis:"A war veteran learns to understand emotions by writing letters for others as an Auto Memory Doll.", cover:null, banner:null  },
+  { id:7, title:"Demon Slayer", jp:"鬼滅の刃", genre:"Action", rating:8.7, episodes:26, status:"Ongoing", rec:93, emoji:"🌸", synopsis:"A kind boy trains as a demon slayer to cure his sister and avenge his slaughtered family.", cover:null, banner:null  },
+  { id:8, title:"Mushishi", jp:"蟲師", genre:"Slice of Life", rating:8.7, episodes:26, status:"Finished", rec:91, emoji:"🌿", synopsis:"A traveling expert studies mysterious life forms called Mushi and their profound effects on humans.", cover:null, banner:null  },
+  { id:9, title:"One Piece", jp:"ワンピース", genre:"Adventure", rating:8.7, episodes:1100, status:"Ongoing", rec:90, emoji:"🏴‍☠️", synopsis:"Monkey D. Luffy sets sail to find the legendary One Piece and become King of the Pirates.", cover:null, banner:null  },
+  { id:10, title:"Your Lie in April", jp:"四月は君の嘘", genre:"Romance", rating:8.7, episodes:22, status:"Finished", rec:94, emoji:"🎹", synopsis:"A piano prodigy meets a violinist who helps him rediscover music and fall in love.", cover:null, banner:null  },
+  { id:11, title:"Neon Genesis Evangelion", jp:"新世紀エヴァンゲリオン", genre:"Mecha", rating:8.5, episodes:26, status:"Finished", rec:92, emoji:"🤖", synopsis:"Traumatized teenagers pilot giant mechas to fight mysterious beings threatening humanity.", cover:null, banner:null  },
+  { id:12, title:"Cowboy Bebop", jp:"カウボーイビバップ", genre:"Sci-Fi", rating:8.9, episodes:26, status:"Finished", rec:96, emoji:"🚀", synopsis:"A ragtag crew of bounty hunters navigate space, loss, and existential questions.", cover:null, banner:null  },
+  { id:13, title:"Made in Abyss", jp:"メイドインアビス", genre:"Adventure", rating:8.8, episodes:13, status:"Ongoing", rec:94, emoji:"🕳️", synopsis:"A girl and her robot friend descend into the Abyss, a vast chasm filled with wonders and horrors.", cover:null, banner:null  },
+  { id:14, title:"Jujutsu Kaisen", jp:"呪術廻戦", genre:"Action", rating:8.6, episodes:47, status:"Ongoing", rec:92, emoji:"💀", synopsis:"A boy swallows a cursed object and joins a secret school of sorcerers battling curses.", cover:null, banner:null  },
+  { id:15, title:"Mob Psycho 100", jp:"モブサイコ100", genre:"Action", rating:8.8, episodes:12, status:"Finished", rec:95, emoji:"💫", synopsis:"A powerful esper struggles to control his abilities while trying to grow as a person.", cover:null, banner:null  },
+  { id:16, title:"Sword Art Online", jp:"ソードアート・オンライン", genre:"Isekai", rating:7.5, episodes:25, status:"Ongoing", rec:78, emoji:"🗡️", synopsis:"Players are trapped in a virtual MMORPG where death in-game means death in real life.", cover:null, banner:null  },
+  { id:17, title:"Re:Zero", jp:"Re:ゼロから始める異世界生活", genre:"Isekai", rating:8.4, episodes:25, status:"Ongoing", rec:89, emoji:"🔮", synopsis:"A young man transported to a fantasy world gains the ability to return from death.", cover:null, banner:null  },
+  { id:18, title:"Haikyuu!!", jp:"ハイキュー!!", genre:"Sports", rating:8.7, episodes:85, status:"Finished", rec:94, emoji:"🏐", synopsis:"A short boy with huge dreams fights his way to the top of high school volleyball.", cover:null, banner:null  },
+  { id:19, title:"March Comes in Like a Lion", jp:"3月のライオン", genre:"Drama", rating:8.8, episodes:22, status:"Finished", rec:93, emoji:"♟️", synopsis:"A teenage professional shogi player navigates loneliness and finds warmth in unexpected family.", cover:null, banner:null  },
+  { id:20, title:"A Silent Voice", jp:"聲の形", genre:"Drama", rating:8.9, episodes:1, status:"Movie", rec:96, emoji:"🔔", synopsis:"A bullied deaf girl and her reformed bully navigate guilt, forgiveness, and redemption.", cover:null, banner:null  },
+  { id:21, title:"Spirited Away", jp:"千と千尋の神隠し", genre:"Fantasy", rating:8.9, episodes:1, status:"Movie", rec:97, emoji:"🐉", synopsis:"A young girl must work in a magical bathhouse to save her transformed parents.", cover:null, banner:null  },
+  { id:22, title:"Your Name", jp:"君の名は", genre:"Romance", rating:8.9, episodes:1, status:"Movie", rec:97, emoji:"☄️", synopsis:"Two teenagers discover they are inexplicably swapping bodies and fall in love across time and space.", cover:null, banner:null  },
+  { id:23, title:"Vinland Saga", jp:"ヴィンランド・サガ", genre:"Historical", rating:8.8, episodes:24, status:"Ongoing", rec:95, emoji:"⚔️", synopsis:"A young Viking seeks revenge and discovers the meaning of true strength and peace.", cover:null, banner:null  },
+  { id:24, title:"Chainsaw Man", jp:"チェンソーマン", genre:"Action", rating:8.5, episodes:12, status:"Ongoing", rec:91, emoji:"🪚", synopsis:"A broke boy merges with his devil dog to become a Chainsaw Devil hunter.", cover:null, banner:null  },
+  { id:25, title:"Spy x Family", jp:"スパイファミリー", genre:"Comedy", rating:8.5, episodes:25, status:"Ongoing", rec:92, emoji:"🕵️", synopsis:"A spy must create a fake family, not knowing his daughter is a telepath and wife is an assassin.", cover:null, banner:null  },
+  { id:26, title:"The Apothecary Diaries", jp:"薬屋のひとりごと", genre:"Mystery", rating:8.9, episodes:24, status:"Finished", rec:94, emoji:"🌹", synopsis:"A pharmacist's daughter with a keen nose for poisons becomes entangled in imperial court intrigue.", cover:null, banner:null  },
+  { id:27, title:"Bocchi the Rock!", jp:"ぼっち・ざ・ろっく！", genre:"Comedy", rating:8.9, episodes:12, status:"Finished", rec:95, emoji:"🎸", synopsis:"An anxious guitarist with extreme social phobia joins a band and slowly blooms through music.", cover:null, banner:null  },
+  { id:28, title:"Dungeon Meshi", jp:"ダンジョン飯", genre:"Fantasy", rating:9.0, episodes:24, status:"Finished", rec:96, emoji:"🍳", synopsis:"An adventurer rescues his sister from a dungeon by cooking the monsters they defeat along the way.", cover:null, banner:null  },
+  { id:29, title:"Naruto", jp:"ナルト", genre:"Action", rating:8.3, episodes:220, status:"Finished", rec:88, emoji:"🍥", synopsis:"A young ninja with a demon fox sealed inside him works to earn the village's recognition.", cover:null, banner:null  },
+  { id:30, title:"Dragon Ball Z", jp:"ドラゴンボールZ", genre:"Action", rating:8.2, episodes:291, status:"Finished", rec:85, emoji:"🐉", synopsis:"Earth's greatest warriors defend the planet against increasingly powerful alien threats.", cover:null, banner:null  },
+  { id:31, title:"Sailor Moon", jp:"美少女戦士セーラームーン", genre:"Fantasy", rating:7.8, episodes:200, status:"Finished", rec:82, emoji:"🌙", synopsis:"A clumsy teenage girl transforms into a magical warrior to protect Earth from evil forces.", cover:null, banner:null  },
+  { id:32, title:"Cardcaptor Sakura", jp:"カードキャプターさくら", genre:"Fantasy", rating:8.2, episodes:70, status:"Finished", rec:86, emoji:"🌸", synopsis:"A young girl collects magical Clow Cards while discovering her own magical destiny.", cover:null, banner:null  },
+  { id:33, title:"Kaguya-sama: Love is War", jp:"かぐや様は告らせたい", genre:"Romance", rating:8.5, episodes:13, status:"Finished", rec:91, emoji:"💘", synopsis:"Two brilliant student council members refuse to confess first, turning love into a war of manipulation.", cover:null, banner:null  },
+  { id:34, title:"Toradora!", jp:"とらドラ！", genre:"Romance", rating:8.1, episodes:25, status:"Finished", rec:88, emoji:"🐯", synopsis:"A misunderstood delinquent and a tiny firecracker team up to help each other win their crushes.", cover:null, banner:null  },
+  { id:35, title:"Anohana", jp:"あの日見た花の名前を僕達はまだ知らない", genre:"Drama", rating:8.4, episodes:11, status:"Finished", rec:90, emoji:"👻", synopsis:"A group of childhood friends are reunited when the ghost of their dead friend asks for their help.", cover:null, banner:null  },
+  { id:36, title:"Clannad: After Story", jp:"CLANNAD AFTER STORY", genre:"Drama", rating:8.9, episodes:24, status:"Finished", rec:95, emoji:"🌸", synopsis:"A delinquent and his wife face adulthood, loss, and love in this tearjerking masterpiece.", cover:null, banner:null  },
+  { id:37, title:"Death Note", jp:"デスノート", genre:"Thriller", rating:8.6, episodes:37, status:"Finished", rec:93, emoji:"📓", synopsis:"A genius student finds a supernatural notebook that kills anyone whose name is written in it.", cover:null, banner:null  },
+  { id:38, title:"Code Geass", jp:"コードギアス 反逆のルルーシュ", genre:"Mecha", rating:8.7, episodes:25, status:"Finished", rec:93, emoji:"♟️", synopsis:"An exiled prince gains the power to command anyone and launches a rebellion against an empire.", cover:null, banner:null  },
+  { id:39, title:"Gurren Lagann", jp:"天元突破グレンラガン", genre:"Mecha", rating:8.7, episodes:27, status:"Finished", rec:93, emoji:"🌀", synopsis:"Two boys find a mecha underground and drill their way to becoming heroes of the universe.", cover:null, banner:null  },
+  { id:40, title:"Bleach: TYBW", jp:"BLEACH 千年血戦篇", genre:"Action", rating:9.0, episodes:52, status:"Ongoing", rec:95, emoji:"⚔️", synopsis:"Soul reaper Ichigo faces his most powerful enemies yet in this epic final arc.", cover:null, banner:null  },
+  { id:41, title:"Fruits Basket", jp:"フルーツバスケット", genre:"Romance", rating:8.5, episodes:63, status:"Finished", rec:89, emoji:"🍑", synopsis:"An orphaned girl discovers her classmates' family is cursed to transform into zodiac animals.", cover:null, banner:null  },
+  { id:42, title:"Ouran High School Host Club", jp:"桜蘭高校ホスト部", genre:"Comedy", rating:8.1, episodes:26, status:"Finished", rec:85, emoji:"🌹", synopsis:"A scholarship student accidentally breaks a vase and must repay the debt by joining the host club.", cover:null, banner:null  },
+  { id:43, title:"Mushoku Tensei", jp:"無職転生", genre:"Isekai", rating:8.4, episodes:23, status:"Ongoing", rec:87, emoji:"📚", synopsis:"A jobless man reincarnates in a fantasy world, determined to live life without regrets.", cover:null, banner:null  },
+  { id:44, title:"That Time I Got Reincarnated as a Slime", jp:"転生したらスライムだった件", genre:"Isekai", rating:8.1, episodes:48, status:"Ongoing", rec:83, emoji:"🫧", synopsis:"A man reincarnates as a slime in a fantasy world and builds a nation for monsters.", cover:null, banner:null  },
+  { id:45, title:"Overlord", jp:"オーバーロード", genre:"Isekai", rating:7.9, episodes:13, status:"Finished", rec:80, emoji:"💀", synopsis:"A player finds himself trapped in an MMORPG as his max-level skeletal mage character.", cover:null, banner:null  },
+  { id:46, title:"No Game No Life", jp:"ノーゲーム・ノーライフ", genre:"Isekai", rating:8.0, episodes:12, status:"Finished", rec:82, emoji:"🎮", synopsis:"Unbeatable gamer siblings are transported to a world where everything is decided by games.", cover:null, banner:null  },
+  { id:47, title:"Blue Lock", jp:"ブルーロック", genre:"Sports", rating:8.5, episodes:24, status:"Ongoing", rec:89, emoji:"⚽", synopsis:"300 strikers compete in a radical program to create Japan's greatest ever football player.", cover:null, banner:null  },
+  { id:48, title:"Kuroko's Basketball", jp:"黒子のバスケ", genre:"Sports", rating:8.0, episodes:75, status:"Finished", rec:84, emoji:"🏀", synopsis:"A phantom player joins a high school team to take on his legendary former Generation of Miracles.", cover:null, banner:null  },
+  { id:49, title:"Yuri!!! on Ice", jp:"ユーリ!!! on ICE", genre:"Sports", rating:8.2, episodes:12, status:"Finished", rec:86, emoji:"⛸️", synopsis:"A figure skater revives his career with help from his idol, who becomes his coach.", cover:null, banner:null  },
+  { id:50, title:"Gintama", jp:"銀魂", genre:"Comedy", rating:8.9, episodes:367, status:"Finished", rec:92, emoji:"🗡️", synopsis:"A lazy samurai and friends navigate a world where aliens have occupied Edo era Japan.", cover:null, banner:null  },
+  { id:51, title:"Dr. Stone", jp:"Dr.STONE", genre:"Sci-Fi", rating:8.2, episodes:24, status:"Finished", rec:87, emoji:"🧪", synopsis:"A genius rebuilds civilization from scratch after all humans are turned to stone.", cover:null, banner:null  },
+  { id:52, title:"The Rising of the Shield Hero", jp:"盾の勇者の成り上がり", genre:"Isekai", rating:7.9, episodes:25, status:"Ongoing", rec:79, emoji:"🛡️", synopsis:"The most looked-down-upon hero must prove himself in an isekai world that started against him.", cover:null, banner:null  },
+  { id:53, title:"Weathering with You", jp:"天気の子", genre:"Romance", rating:7.9, episodes:1, status:"Movie", rec:84, emoji:"☁️", synopsis:"A runaway boy in Tokyo meets a girl who can control the weather and falls deeply in love.", cover:null, banner:null  },
+  { id:54, title:"Wolf Children", jp:"おおかみこどもの雨と雪", genre:"Drama", rating:8.7, episodes:1, status:"Movie", rec:93, emoji:"🐺", synopsis:"A woman raises her two half-wolf children alone after their father's death, full of heart and sacrifice.", cover:null, banner:null  },
+  { id:55, title:"The Boy and the Heron", jp:"君たちはどう生きるか", genre:"Fantasy", rating:7.8, episodes:1, status:"Movie", rec:82, emoji:"🦩", synopsis:"A grieving boy follows a mysterious heron into a magical world to find his mother.", cover:null, banner:null  },
+  { id:56, title:"Princess Mononoke", jp:"もののけ姫", genre:"Fantasy", rating:8.7, episodes:1, status:"Movie", rec:95, emoji:"🌲", synopsis:"A prince fights to mediate between forest gods and humans as industrialization destroys nature.", cover:null, banner:null  },
+  { id:57, title:"Grave of the Fireflies", jp:"火垂るの墓", genre:"Drama", rating:8.5, episodes:1, status:"Movie", rec:94, emoji:"🌌", synopsis:"Two orphaned siblings struggle to survive in the devastation of WWII Japan.", cover:null, banner:null  },
+  { id:58, title:"Nausicaä of the Valley of the Wind", jp:"風の谷のナウシカ", genre:"Fantasy", rating:8.4, episodes:1, status:"Movie", rec:92, emoji:"🌬️", synopsis:"A princess fights for peace between kingdoms in a toxic, post-apocalyptic world.", cover:null, banner:null  },
+  { id:59, title:"Castle in the Sky", jp:"天空の城ラピュタ", genre:"Adventure", rating:8.4, episodes:1, status:"Movie", rec:91, emoji:"🏯", synopsis:"Two children search for a legendary floating castle while hunted by pirates and the military.", cover:null, banner:null  },
+  { id:60, title:"My Neighbor Totoro", jp:"となりのトトロ", genre:"Fantasy", rating:8.2, episodes:1, status:"Movie", rec:90, emoji:"🌳", synopsis:"Two sisters discover wonderful forest spirits in the Japanese countryside while their mother is ill.", cover:null, banner:null  },
+  { id:61, title:"Howl's Moving Castle", jp:"ハウルの動く城", genre:"Fantasy", rating:8.6, episodes:1, status:"Movie", rec:93, emoji:"🏰", synopsis:"A girl cursed to old age takes refuge in a wizard's magical moving castle.", cover:null, banner:null  },
+  { id:62, title:"Kiki's Delivery Service", jp:"魔女の宅急便", genre:"Fantasy", rating:8.0, episodes:1, status:"Movie", rec:87, emoji:"🧹", synopsis:"A young witch starts her own delivery service in a new city and discovers herself.", cover:null, banner:null  },
+  { id:63, title:"Porco Rosso", jp:"紅の豚", genre:"Adventure", rating:7.8, episodes:1, status:"Movie", rec:83, emoji:"✈️", synopsis:"A WWI ace pilot cursed into a pig faces his rivals in Italian skies during the 1930s.", cover:null, banner:null  },
+  { id:64, title:"Kaiba", jp:"カイバ", genre:"Sci-Fi", rating:7.9, episodes:12, status:"Finished", rec:81, emoji:"💭", synopsis:"A man wakes with no memory in a world where memories are stored in tiny capsules.", cover:null, banner:null  },
+  { id:65, title:"Planetes", jp:"プラネテス", genre:"Sci-Fi", rating:8.1, episodes:26, status:"Finished", rec:85, emoji:"🌍", synopsis:"Space garbage collectors dream big while cleaning up orbital debris in near-future Earth.", cover:null, banner:null  },
+  { id:66, title:"Ping Pong the Animation", jp:"ピンポン THE ANIMATION", genre:"Sports", rating:8.6, episodes:11, status:"Finished", rec:93, emoji:"🏓", synopsis:"Two childhood table tennis friends discover their different relationships with sport and victory.", cover:null, banner:null  },
+  { id:67, title:"Barakamon", jp:"ばらかもん", genre:"Slice of Life", rating:8.4, episodes:12, status:"Finished", rec:91, emoji:"🖌️", synopsis:"A frustrated calligrapher exiled to a remote island rediscovers his passion through the locals.", cover:null, banner:null  },
+  { id:68, title:"Odd Taxi", jp:"オッドタクシー", genre:"Mystery", rating:8.7, episodes:13, status:"Finished", rec:94, emoji:"🚕", synopsis:"A taciturn walrus taxi driver becomes entangled in a web of mystery and disappearances.", cover:null, banner:null  },
+  { id:69, title:"Silver Spoon", jp:"銀の匙", genre:"Slice of Life", rating:8.3, episodes:11, status:"Finished", rec:88, emoji:"🐄", synopsis:"A city boy enrolls in an agricultural high school and learns hard lessons about life and food.", cover:null, banner:null  },
+  { id:70, title:"Run with the Wind", jp:"風が強く吹いている", genre:"Sports", rating:8.7, episodes:23, status:"Finished", rec:93, emoji:"🏃", synopsis:"A college student recruits a quirky team of roommates to run the prestigious Hakone Ekiden relay.", cover:null, banner:null  },
+  { id:71, title:"Vivy: Fluorite Eye's Song", jp:"Vivy -Fluorite Eye's Song-", genre:"Sci-Fi", rating:8.3, episodes:13, status:"Finished", rec:89, emoji:"🎤", synopsis:"The first autonomous AI embarks on a 100-year mission to prevent a future war with AI.", cover:null, banner:null  },
+  { id:72, title:"ACCA: 13-Territory Inspection Dept.", jp:"ACCA13区監察課", genre:"Mystery", rating:7.9, episodes:12, status:"Finished", rec:82, emoji:"🚬", synopsis:"A laid-back government inspector tours the 13 districts of a kingdom and uncovers a brewing coup.", cover:null, banner:null  },
+  { id:73, title:"Ergo Proxy", jp:"エルゴプラクシー", genre:"Sci-Fi", rating:8.0, episodes:23, status:"Finished", rec:83, emoji:"🎭", synopsis:"In a domed post-apocalyptic city, a government agent investigates mysterious android crimes.", cover:null, banner:null  },
+  { id:74, title:"Astra Lost in Space", jp:"彼方のアストラ", genre:"Sci-Fi", rating:8.2, episodes:12, status:"Finished", rec:87, emoji:"🚀", synopsis:"A group of students stranded in deep space must survive a journey back to Earth together.", cover:null, banner:null  },
+  { id:75, title:"The Great Passage", jp:"舟を編む", genre:"Drama", rating:8.2, episodes:11, status:"Finished", rec:87, emoji:"📖", synopsis:"A passionate team works for 15 years to create a definitive Japanese dictionary.", cover:null, banner:null  },
+  { id:76, title:"Baccano!", jp:"バッカーノ！", genre:"Action", rating:8.5, episodes:13, status:"Finished", rec:91, emoji:"🥃", synopsis:"An immortality elixir causes chaos as alchemists, gangsters, and hijackers intersect in 1930s America.", cover:null, banner:null  },
+  { id:77, title:"91 Days", jp:"91デイズ", genre:"Thriller", rating:7.9, episodes:13, status:"Finished", rec:83, emoji:"🍷", synopsis:"A young man infiltrates the mafia family that murdered his family during Prohibition.", cover:null, banner:null  },
+  { id:78, title:"Houseki no Kuni", jp:"宝石の国", genre:"Fantasy", rating:8.7, episodes:12, status:"Finished", rec:94, emoji:"💎", synopsis:"Crystalline beings called gems fight mysterious moon beings who want to turn them into decorations.", cover:null, banner:null  },
+  { id:79, title:"Tsuki ga Kirei", jp:"月がきれい", genre:"Romance", rating:8.4, episodes:12, status:"Finished", rec:90, emoji:"🌕", synopsis:"Two shy middle school students navigate a tender and genuine first love.", cover:null, banner:null  },
+  { id:80, title:"Rainbow: Nisha Rokubou no Shichinin", jp:"Rainbow -二舎六房の七人-", genre:"Drama", rating:8.6, episodes:26, status:"Finished", rec:92, emoji:"🌈", synopsis:"Seven boys in a 1950s reformatory forge an unbreakable bond to survive brutal conditions.", cover:null, banner:null  },
+  { id:81, title:"Shouwa Genroku Rakugo Shinjuu", jp:"昭和元禄落語心中", genre:"Drama", rating:8.8, episodes:13, status:"Finished", rec:94, emoji:"🎭", synopsis:"An ex-convict trains as a traditional comedian while unraveling a lifetime of rivalry and tragedy.", cover:null, banner:null  },
+  { id:82, title:"Katanagatari", jp:"刀語", genre:"Action", rating:8.4, episodes:12, status:"Finished", rec:90, emoji:"⚔️", synopsis:"A man without a sword and a strategist travel Japan to collect twelve legendary blades.", cover:null, banner:null  },
+  { id:83, title:"Moribito: Guardian of the Spirit", jp:"精霊の守り人", genre:"Fantasy", rating:8.5, episodes:26, status:"Finished", rec:91, emoji:"🛡️", synopsis:"A female bodyguard protects a young prince who carries a water spirit inside him.", cover:null, banner:null  },
+  { id:84, title:"Ping Pong The Animation", jp:"ピンポン THE ANIMATION", genre:"Sports", rating:8.6, episodes:11, status:"Finished", rec:92, emoji:"🏓", synopsis:"The story of rivals in table tennis and what drives people to pursue mastery.", cover:null, banner:null  },
+  { id:85, title:"Psycho-Pass", jp:"PSYCHO-PASS サイコパス", genre:"Thriller", rating:8.4, episodes:22, status:"Finished", rec:90, emoji:"🔫", synopsis:"In a dystopia where crime is predicted before it occurs, a detective questions the system.", cover:null, banner:null  },
+  { id:86, title:"Parasyte", jp:"寄生獣 セイの格率", genre:"Thriller", rating:8.4, episodes:24, status:"Finished", rec:89, emoji:"🐛", synopsis:"A teenage boy and the alien parasite that inhabits his hand must coexist to survive.", cover:null, banner:null  },
+  { id:87, title:"Terror in Resonance", jp:"残響のテロル", genre:"Thriller", rating:8.1, episodes:11, status:"Finished", rec:85, emoji:"💣", synopsis:"Two mysterious boys wreak havoc on Tokyo while leaving cryptic riddles for a detective to solve.", cover:null, banner:null  },
+  { id:88, title:"Bungo Stray Dogs", jp:"文豪ストレイドッグス", genre:"Action", rating:8.0, episodes:12, status:"Ongoing", rec:82, emoji:"🐶", synopsis:"Orphan Atsushi joins an agency of ability-users with literary namesakes.", cover:null, banner:null  },
+  { id:89, title:"The Promised Neverland", jp:"約束のネバーランド", genre:"Thriller", rating:8.6, episodes:12, status:"Finished", rec:92, emoji:"🌿", synopsis:"Orphanage children discover they are being raised as food for demons and plan their escape.", cover:null, banner:null  },
+  { id:90, title:"From the New World", jp:"新世界より", genre:"Sci-Fi", rating:8.4, episodes:25, status:"Finished", rec:88, emoji:"🌊", synopsis:"Children with telekinetic powers discover dark truths about their seemingly peaceful society.", cover:null, banner:null  },
+  { id:91, title:"Land of the Lustrous", jp:"宝石の国", genre:"Fantasy", rating:8.7, episodes:12, status:"Finished", rec:93, emoji:"🌙", synopsis:"Gem beings of varying hardness fight against lunar invaders seeking to use them as decoration.", cover:null, banner:null  },
+  { id:92, title:"Natsume's Book of Friends", jp:"夏目友人帳", genre:"Supernatural", rating:8.5, episodes:13, status:"Ongoing", rec:91, emoji:"📖", synopsis:"A boy who can see spirits inherits a book containing the names of yokai his grandmother captured.", cover:null, banner:null  },
+  { id:93, title:"Anohana", jp:"あの花", genre:"Drama", rating:8.4, episodes:11, status:"Finished", rec:90, emoji:"💐", synopsis:"Childhood friends reunite around the ghost of a friend who died years ago.", cover:null, banner:null  },
+  { id:94, title:"Noragami", jp:"ノラガミ", genre:"Action", rating:7.9, episodes:12, status:"Finished", rec:81, emoji:"⚡", synopsis:"A minor god takes odd jobs to raise funds for a shrine while his spirit weapon grows.", cover:null, banner:null  },
+  { id:95, title:"The Ancient Magus' Bride", jp:"魔法使いの嫁", genre:"Fantasy", rating:8.1, episodes:24, status:"Finished", rec:86, emoji:"🌷", synopsis:"A girl sold at auction to a powerful mage begins a strange apprenticeship and romance.", cover:null, banner:null  },
+  { id:96, title:"Karakai Jouzu no Takagi-san", jp:"からかい上手の高木さん", genre:"Romance", rating:8.2, episodes:12, status:"Finished", rec:86, emoji:"😏", synopsis:"A girl masterfully teases her desk neighbor every day and he can never get back at her.", cover:null, banner:null  },
+  { id:97, title:"Horimiya", jp:"ホリミヤ", genre:"Romance", rating:8.1, episodes:13, status:"Finished", rec:85, emoji:"💝", synopsis:"A popular girl and tattooed loner discover each other's hidden sides and slowly fall in love.", cover:null, banner:null  },
+  { id:98, title:"Skip and Loafer", jp:"スキップとローファー", genre:"Slice of Life", rating:8.1, episodes:13, status:"Finished", rec:86, emoji:"🌻", synopsis:"An earnest girl from rural Japan navigates Tokyo high school with optimism and unexpected friendships.", cover:null, banner:null  },
+  { id:99, title:"Witch Hat Atelier", jp:"乙女の祈り", genre:"Fantasy", rating:8.3, episodes:12, status:"Finished", rec:88, emoji:"🎨", synopsis:"A girl with forbidden magic ability trains with an eccentric witch to earn the right to use magic.", cover:null, banner:null  },
+  { id:100, title:"Somali and the Forest Spirit", jp:"ソマリと森の神様", genre:"Fantasy", rating:7.9, episodes:12, status:"Finished", rec:83, emoji:"🌲", synopsis:"A golem guardian journeys through a world hostile to humans to reunite a child with her parents.", cover:null, banner:null  },
+  { id:101, title:"Ascendance of a Bookworm", jp:"本好きの下剋上", genre:"Isekai", rating:8.4, episodes:14, status:"Ongoing", rec:87, emoji:"📚", synopsis:"A bookworm reincarnated in a medieval world without books fights to make them available to all.", cover:null, banner:null  },
+  { id:102, title:"Wotakoi", jp:"ヲタクに恋は難しい", genre:"Romance", rating:7.9, episodes:11, status:"Finished", rec:82, emoji:"🎮", synopsis:"Otaku adults hiding their hobbies at work fall into a convenient relationship.", cover:null, banner:null  },
+  { id:103, title:"Cells at Work!", jp:"はたらく細胞", genre:"Comedy", rating:7.9, episodes:13, status:"Finished", rec:83, emoji:"🩸", synopsis:"Red blood cells and white blood cells navigate the body as if it's a busy city.", cover:null, banner:null  },
+  { id:104, title:"K-On!", jp:"けいおん！", genre:"Slice of Life", rating:8.0, episodes:13, status:"Finished", rec:84, emoji:"🎵", synopsis:"Four high school girls form a light music club and grow into musicians and best friends.", cover:null, banner:null  },
+  { id:105, title:"Is It Wrong to Try to Pick Up Girls in a Dungeon?", jp:"ダンまち", genre:"Fantasy", rating:7.7, episodes:13, status:"Ongoing", rec:78, emoji:"🏹", synopsis:"A rookie adventurer aims to become a hero and impress the goddess of his familia.", cover:null, banner:null  },
+  { id:106, title:"Classroom of the Elite", jp:"ようこそ実力至上主義の教室へ", genre:"Psychological", rating:8.1, episodes:13, status:"Ongoing", rec:84, emoji:"🎓", synopsis:"A seemingly ordinary student is actually a genius psychologically manipulating his class.", cover:null, banner:null  },
+  { id:107, title:"The Quintessential Quintuplets", jp:"五等分の花嫁", genre:"Romance", rating:7.9, episodes:12, status:"Finished", rec:81, emoji:"👯", synopsis:"A frugal high schooler tutors five identical quintuplets and one of them will become his bride.", cover:null, banner:null  },
+  { id:108, title:"Golden Time", jp:"ゴールデンタイム", genre:"Romance", rating:7.7, episodes:24, status:"Finished", rec:79, emoji:"🎆", synopsis:"A college student with amnesia falls into a complex love triangle at a Tokyo university.", cover:null, banner:null  },
+  { id:109, title:"Nana", jp:"NANA", genre:"Drama", rating:8.2, episodes:47, status:"Finished", rec:87, emoji:"🖤", synopsis:"Two girls named Nana meet on a train to Tokyo and form an unlikely, life-changing friendship.", cover:null, banner:null  },
+  { id:110, title:"Paradise Kiss", jp:"パラダイス・キス", genre:"Romance", rating:7.6, episodes:12, status:"Finished", rec:78, emoji:"👗", synopsis:"A driven student falls into the glamorous world of fashion designers and complex adult love.", cover:null, banner:null  },
+  { id:111, title:"Samurai Champloo", jp:"サムライチャンプルー", genre:"Action", rating:8.5, episodes:26, status:"Finished", rec:91, emoji:"⚔️", synopsis:"A wandering girl enlists two contrasting samurai to find a sunflower samurai from her past.", cover:null, banner:null  },
+  { id:112, title:"Black Clover", jp:"ブラッククローバー", genre:"Action", rating:8.0, episodes:170, status:"Ongoing", rec:82, emoji:"🍀", synopsis:"A boy born without magic aims to become the Wizard King through sheer willpower.", cover:null, banner:null  },
+  { id:113, title:"Fire Force", jp:"炎炎ノ消防隊", genre:"Action", rating:7.8, episodes:24, status:"Finished", rec:79, emoji:"🔥", synopsis:"Special firefighters exterminate humans who spontaneously combust into demons.", cover:null, banner:null  },
+  { id:114, title:"Trigun", jp:"トライガン", genre:"Action", rating:8.3, episodes:26, status:"Finished", rec:88, emoji:"🤠", synopsis:"The most dangerous man in the galaxy turns out to be a pacifist goofball on a desert planet.", cover:null, banner:null  },
+  { id:115, title:"Rurouni Kenshin", jp:"るろうに剣心", genre:"Historical", rating:8.4, episodes:94, status:"Finished", rec:89, emoji:"⚔️", synopsis:"A legendary assassin vows never to kill again and protects others as a wandering swordsman.", cover:null, banner:null  },
+  { id:116, title:"Inuyasha", jp:"犬夜叉", genre:"Fantasy", rating:7.9, episodes:167, status:"Finished", rec:81, emoji:"🐺", synopsis:"A modern girl is pulled into feudal Japan and teams up with a half-demon to collect shattered jewel shards.", cover:null, banner:null  },
+  { id:117, title:"Soul Eater", jp:"ソウルイーター", genre:"Action", rating:7.9, episodes:51, status:"Finished", rec:80, emoji:"💀", synopsis:"Students at a school for weapons and their wielders fight evil to collect souls.", cover:null, banner:null  },
+  { id:118, title:"Dororo", jp:"どろろ", genre:"Historical", rating:8.0, episodes:24, status:"Finished", rec:84, emoji:"⚔️", synopsis:"A samurai's son is born without limbs or organs, given to demons, and fights to reclaim his body.", cover:null, banner:null  },
+  { id:119, title:"Kaiji", jp:"逆境無頼カイジ", genre:"Psychological", rating:8.4, episodes:26, status:"Finished", rec:90, emoji:"🎴", synopsis:"A man drowning in debt is forced into life-or-death gambling games to survive.", cover:null, banner:null  },
+  { id:120, title:"Nichijou", jp:"日常", genre:"Comedy", rating:8.5, episodes:26, status:"Finished", rec:91, emoji:"🦌", synopsis:"The absurd and mundane collide in the daily lives of three friends and a child scientist in a small town.", cover:null, banner:null  }
+];
+
+const hiddenGems = [
+  { title:"Odd Taxi", genre:"Mystery", rating:8.7, score:97, emoji:"🚕", desc:"A walrus taxi driver unravels a complex web of crime. Criminally underrated." },
+  { title:"Barakamon", genre:"Slice of Life", rating:8.4, score:94, emoji:"🖌️", desc:"Heartwarming calligrapher finds inspiration on a remote island." },
+  { title:"Vivy", genre:"Sci-Fi", rating:8.3, score:92, emoji:"🎤", desc:"AI singer on a 100-year mission to prevent robot apocalypse. Stunning production." },
+  { title:"ACCA 13", genre:"Mystery", rating:7.9, score:87, emoji:"🚬", desc:"Slow-burn political intrigue. Elegant, atmospheric masterpiece." },
+  { title:"Ergo Proxy", genre:"Sci-Fi", rating:8.0, score:88, emoji:"🎭", desc:"Dense philosophical sci-fi exploring identity and humanity." },
+  { title:"Astra Lost in Space", genre:"Sci-Fi", rating:8.2, score:90, emoji:"🚀", desc:"Perfectly paced space survival mystery with an incredible twist." },
+  { title:"Silver Spoon", genre:"Slice of Life", rating:8.3, score:91, emoji:"🐄", desc:"Agricultural school manga adaptation that teaches you about food and life." },
+  { title:"Run with the Wind", genre:"Sports", rating:8.7, score:96, emoji:"🏃", desc:"The most emotionally resonant sports anime ever made about running." },
+  { title:"Moribito", genre:"Fantasy", rating:8.5, score:93, emoji:"🛡️", desc:"Mature fantasy with a female protagonist. Studio Production I.G. at its best." },
+  { title:"The Great Passage", genre:"Drama", rating:8.2, score:90, emoji:"📖", desc:"A team's 15-year quest to create the perfect dictionary. Surprisingly gripping." },
+  { title:"Baccano!", genre:"Action", rating:8.5, score:93, emoji:"🥃", desc:"Ingeniously structured 1930s crime story told in non-linear fashion." },
+  { title:"91 Days", genre:"Thriller", rating:7.9, score:86, emoji:"🍷", desc:"Tightly crafted revenge story set during Prohibition-era America." },
+  { title:"Kaiba", genre:"Sci-Fi", rating:7.9, score:85, emoji:"💭", desc:"Avant-garde art style explores memory, love, and identity in a sci-fi world." },
+  { title:"Houseki no Kuni", genre:"Fantasy", rating:8.7, score:96, emoji:"💎", desc:"Breathtaking CG anime about gem beings with a heartbreaking story arc." },
+  { title:"Tsuki ga Kirei", genre:"Romance", rating:8.4, score:93, emoji:"🌕", desc:"The most authentic depiction of middle school romance in anime history." },
+  { title:"Rainbow", genre:"Drama", rating:8.6, score:95, emoji:"🌈", desc:"Brutal, beautiful story of seven boys in a 1950s reformatory." },
+  { title:"Planetes", genre:"Sci-Fi", rating:8.1, score:89, emoji:"🌍", desc:"Hard sci-fi about space garbage collectors with remarkable human depth." },
+  { title:"Ping Pong", genre:"Sports", rating:8.6, score:94, emoji:"🏓", desc:"Unique visual style tells the most philosophically rich sports story ever." },
+  { title:"Rakugo Shinjuu", genre:"Drama", rating:8.8, score:97, emoji:"🎭", desc:"Masterful study of legacy, art, and tradition through a dying performance art." },
+  { title:"Katanagatari", genre:"Action", rating:8.4, score:92, emoji:"⚔️", desc:"12 feature-length episodes. Witty dialogue, stunning swordplay, emotional depth." }
+];
+
+const genres = [
+  { name:"Action", icon:"⚔️", count:24 },
+  { name:"Fantasy", icon:"🔮", count:22 },
+  { name:"Romance", icon:"💕", count:16 },
+  { name:"Comedy", icon:"😄", count:12 },
+  { name:"Drama", icon:"🎭", count:18 },
+  { name:"Sci-Fi", icon:"🚀", count:14 },
+  { name:"Mystery", icon:"🔍", count:8 },
+  { name:"Thriller", icon:"😱", count:8 },
+  { name:"Isekai", icon:"🌀", count:10 },
+  { name:"Sports", icon:"🏆", count:8 },
+  { name:"Slice of Life", icon:"🌸", count:10 },
+  { name:"Mecha", icon:"🤖", count:6 },
+  { name:"Psychological", icon:"🧠", count:6 },
+  { name:"Adventure", icon:"🗺️", count:8 },
+  { name:"Historical", icon:"📜", count:6 },
+  { name:"Supernatural", icon:"👻", count:6 },
+  { name:"Music", icon:"🎵", count:4 },
+  { name:"Horror", icon:"💀", count:4 }
+];
+
+const reviews = [
+  { user:"Sakura_K", initial:"S", anime:"Frieren", rating:5, text:"Frieren changed how I think about time and connection. The quietness of it is devastating. Corvus recommended it and I cried for an hour." },
+  { user:"OtakuDave", initial:"D", anime:"Odd Taxi", rating:5, text:"I never thought a walrus taxi driver could carry such a gripping mystery. Hidden Gems section is gold — instantly became my favorite feature!" },
+  { user:"MoonWatcher", initial:"M", anime:"Violet Evergarden", rating:5, text:"The most beautiful anime I have ever seen. The quiz led me straight here when I said I wanted something emotional." },
+  { user:"AnimeNewbie", initial:"A", anime:"Bocchi the Rock!", rating:5, text:"I am new to anime and Corvus made it so easy. Bocchi felt like it was made for me. 10/10 platform." }
+];
+
+// =============================================
+// STATE
+// =============================================
+let watchlist = { watching:[], completed:[], planned:[] };
+let currentWatchlistTab = 'planned';
+let quizAnswers = { mood:'', length:'', genre:[] };
+let battleAnime = [null, null];
+
+// =============================================
+// INIT
+// =============================================
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hidden');
+  }, 2000);
+
+  renderAnimeGrid(animeDB.slice(0, 24));
+  renderGenres();
+  renderGems();
+  renderBattleSelects();
+  renderCommunity();
+  startSlideshow();
+  initScrollReveal();
+  initNavScroll();
+  preloadCovers();
+});
+
+// =============================================
+// SLIDESHOW
+// =============================================
+let slideIndex = 0;
+function startSlideshow() {
+  const blurLayer = document.getElementById('heroBlurLayer');
+  const slides = document.querySelectorAll('.slide-img');
+  if (slides[0] && slides[0].src) blurLayer.style.backgroundImage = `url(${slides[0].src})`;
+  setInterval(() => {
+    const slides = document.querySelectorAll('.slide-img');
+    slides[slideIndex].classList.remove('active');
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+    if (slides[slideIndex].src) blurLayer.style.backgroundImage = `url(${slides[slideIndex].src})`;
+  }, 4000);
+}
+
+// =============================================
+// RENDER ANIME GRID
+// =============================================
+function renderAnimeGrid(list, containerId = 'animeGrid') {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  grid.innerHTML = list.map(a => `
+    <div class="anime-card" onclick="openModal(${a.id})" style="animation-delay:${Math.random()*0.3}s">
+      <div class="card-poster-wrap">
+        <img class="card-poster lazy-cover" data-id="${a.id}" src="${a.cover || FALLBACK_COVER}" alt="${a.title}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+        <div class="card-poster-fade"></div>
+        <div class="card-badges">
+          <div class="badge-rating">★ ${a.rating}</div>
+        </div>
+        <div class="card-actions">
+          <button class="card-action-btn ${isFav(a.id)?'active':''}" onclick="event.stopPropagation();toggleFav(${a.id},this)" title="Favorite">♥</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();addToWatchlist(${a.id},'planned')" title="Add to Watchlist">+</button>
+        </div>
+        <div class="card-poster-glass">
+          <span class="pg-genre">${a.genre}</span>
+          <span class="pg-rec">${RAVEN_SVG_SM} ${a.rec}%</span>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${a.title}</div>
+        <div class="card-meta">
+          <span class="card-genre-tag">${a.genre}</span>
+          <span>${a.episodes} ep${a.episodes > 1 ? 's':''}</span>
+        </div>
+        <div class="card-rec-score">${RAVEN_SVG_SM} ${a.rec}% match</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// FILTER
+// =============================================
+function filterAnime(genre, btn) {
+  const filtered = genre === 'all' ? animeDB.slice(0, 24) : animeDB.filter(a => a.genre === genre);
+  renderAnimeGrid(filtered);
+  if (btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('anime').scrollIntoView({ behavior:'smooth' });
+}
+
+// =============================================
+// GENRES
+// =============================================
+function renderGenres() {
+  document.getElementById('genresGrid').innerHTML = genres.map(g => `
+    <div class="genre-card" onclick="filterAnime('${g.name}')">
+      <div class="genre-icon">${g.icon}</div>
+      <div class="genre-name">${g.name}</div>
+      <div class="genre-count">${g.count} anime</div>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// SEARCH
+// =============================================
+function focusSearch() {
+  document.getElementById('searchInput').focus();
+  document.getElementById('searchSection').scrollIntoView({ behavior:'smooth' });
+}
+
+function handleSearch(val) {
+  const res = document.getElementById('searchResults');
+  if (!val.trim()) { res.classList.remove('open'); return; }
+  const matches = animeDB.filter(a =>
+    a.title.toLowerCase().includes(val.toLowerCase()) ||
+    a.genre.toLowerCase().includes(val.toLowerCase()) ||
+    a.jp.includes(val)
+  ).slice(0, 8);
+  if (!matches.length) { res.classList.remove('open'); return; }
+  res.innerHTML = matches.map(a => `
+    <div class="search-result-item" onclick="openModal(${a.id})">
+      <img class="search-result-thumb" src="${a.cover || FALLBACK_COVER}" alt="${a.title}" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+      <div class="search-result-info">
+        <div class="search-result-title">${a.title}</div>
+        <div class="search-result-meta">${a.genre} • ★${a.rating} • ${a.episodes} eps</div>
+      </div>
+    </div>
+  `).join('');
+  res.classList.add('open');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrapper')) {
+    document.getElementById('searchResults').classList.remove('open');
+  }
+});
+
+// =============================================
+// MODAL
+// =============================================
+function openModal(id) {
+  const a = animeDB.find(x => x.id === id);
+  if (!a) return;
+  const modalCover = document.getElementById('modalCover');
+  const cimg = document.getElementById('modalCoverImg');
+  cimg.src = a.cover || FALLBACK_COVER;
+  cimg.alt = a.title;
+  cimg.onerror = function(){ this.onerror=null; this.src = FALLBACK_COVER; };
+  modalCover.style.backgroundImage = `url(${a.banner || a.cover || FALLBACK_COVER})`;
+  document.getElementById('modalBody').innerHTML = `
+    <h2 class="modal-title">${a.title}</h2>
+    <div class="modal-jp-title">${a.jp}</div>
+    <div class="modal-tags">
+      <span class="modal-tag">${a.genre}</span>
+      <span class="modal-tag">${a.status}</span>
+      <span class="modal-tag">🦅 ${a.rec}% match</span>
+    </div>
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="modal-stat-value">★${a.rating}</div>
+        <div class="modal-stat-label">Rating</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value">${a.episodes}</div>
+        <div class="modal-stat-label">Episodes</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value">${a.rec}%</div>
+        <div class="modal-stat-label">Match</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value">${a.status === 'Ongoing'?'📡':'✅'}</div>
+        <div class="modal-stat-label">${a.status}</div>
+      </div>
+    </div>
+    <p class="modal-synopsis">${a.synopsis}</p>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addToWatchlist(${a.id},'watching');closeModal()">▶ Start Watching</button>
+      <button class="btn-secondary" onclick="addToWatchlist(${a.id},'planned');closeModal()">📚 Plan to Watch</button>
+      <button class="btn-secondary" onclick="addToWatchlist(${a.id},'completed');closeModal()">✅ Completed</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && e.target !== document.querySelector('.modal-close')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// =============================================
+// WATCHLIST
+// =============================================
+let favs = new Set();
+function isFav(id) { return favs.has(id); }
+function toggleFav(id, btn) {
+  if (favs.has(id)) {
+    favs.delete(id);
+    btn.classList.remove('active');
+    showToast('💔 Removed from favorites');
+  } else {
+    favs.add(id);
+    btn.classList.add('active');
+    showToast('♥ Added to favorites!');
+  }
+}
+
+function addToWatchlist(id, cat) {
+  const a = animeDB.find(x => x.id === id);
+  if (!a) return;
+  // Remove from other cats
+  Object.keys(watchlist).forEach(k => {
+    watchlist[k] = watchlist[k].filter(x => x.id !== id);
+  });
+  watchlist[cat].push(a);
+  updateWatchlistBadge();
+  showToast(`📚 Added to ${cat.replace('planned','Plan to Watch').replace('watching','Watching').replace('completed','Completed')}!`);
+}
+
+function openWatchlist() {
+  renderWatchlistContent();
+  document.getElementById('watchlistOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeWatchlist(e) {
+  if (e && e.target !== document.getElementById('watchlistOverlay')) return;
+  document.getElementById('watchlistOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function switchWatchlistTab(btn, tab) {
+  currentWatchlistTab = tab;
+  document.querySelectorAll('.watchlist-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderWatchlistContent();
+}
+function renderWatchlistContent() {
+  const items = watchlist[currentWatchlistTab];
+  const el = document.getElementById('watchlistContent');
+  if (!items.length) {
+    el.innerHTML = `<div class="watchlist-empty"><div class="watchlist-empty-icon">📺</div><div class="watchlist-empty-text">No anime here yet.<br>Start exploring!</div></div>`;
+    return;
+  }
+  el.innerHTML = items.map(a => `
+    <div class="watchlist-item">
+      <img class="watchlist-thumb" src="${a.cover || FALLBACK_COVER}" alt="${a.title}" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+      <div class="watchlist-info">
+        <div class="watchlist-item-title">${a.title}</div>
+        <div class="watchlist-item-meta">${a.genre} • ★${a.rating}</div>
+      </div>
+      <button class="watchlist-remove" onclick="removeFromWatchlist(${a.id})">✕</button>
+    </div>
+  `).join('');
+}
+function removeFromWatchlist(id) {
+  Object.keys(watchlist).forEach(k => {
+    watchlist[k] = watchlist[k].filter(x => x.id !== id);
+  });
+  updateWatchlistBadge();
+  renderWatchlistContent();
+  showToast('🗑️ Removed from watchlist');
+}
+function updateWatchlistBadge() {
+  const total = Object.values(watchlist).flat().length;
+  document.getElementById('watchlistBadge').textContent = total;
+}
+
+// =============================================
+// QUIZ
+// =============================================
+function selectQuiz(btn, key, val) {
+  btn.closest('.quiz-options').querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  quizAnswers[key] = val;
+}
+function selectQuizMulti(btn, key, val) {
+  if (!Array.isArray(quizAnswers[key])) quizAnswers[key] = [];
+  if (btn.classList.contains('selected')) {
+    btn.classList.remove('selected');
+    quizAnswers[key] = quizAnswers[key].filter(x => x !== val);
+  } else if (quizAnswers[key].length < 3) {
+    btn.classList.add('selected');
+    quizAnswers[key].push(val);
+  }
+}
+function nextQuizStep(step) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  const next = document.getElementById('step' + step);
+  if (next) {
+    next.classList.add('active');
+    const pcts = {1:33,2:66,3:100};
+    document.getElementById('quizProgress').style.width = pcts[step] + '%';
+  }
+}
+function generateQuizResults() {
+  const genres = Array.isArray(quizAnswers.genre) ? quizAnswers.genre : [];
+  let pool = [...animeDB];
+  if (genres.length) {
+    pool = pool.filter(a => genres.includes(a.genre));
+  }
+  if (quizAnswers.length === 'Short') pool = pool.filter(a => a.episodes <= 13);
+  else if (quizAnswers.length === 'Medium') pool = pool.filter(a => a.episodes >= 14 && a.episodes <= 26);
+  else if (quizAnswers.length === 'Long') pool = pool.filter(a => a.episodes > 26);
+  pool.sort((a,b) => b.rec - a.rec);
+  if (pool.length < 4) pool = animeDB.sort((a,b) => b.rec - a.rec).slice(0, 4);
+  const results = pool.slice(0, 6);
+  renderAnimeGrid(results, 'quizResultsGrid');
+  document.getElementById('quizContent').style.display = 'none';
+  document.getElementById('quizResults').classList.add('visible');
+}
+function resetQuiz() {
+  quizAnswers = { mood:'', length:'', genre:[] };
+  document.getElementById('quizContent').style.display = 'block';
+  document.getElementById('quizResults').classList.remove('visible');
+  document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+  nextQuizStep(1);
+}
+
+// =============================================
+// BATTLE
+// =============================================
+function renderBattleSelects() {
+  const opts = animeDB.map(a => `<option value="${a.id}">${a.title}</option>`).join('');
+  document.querySelectorAll('.battle-select').forEach(sel => {
+    sel.innerHTML = '<option value="">Choose Anime...</option>' + opts;
+  });
+}
+function selectBattleAnime(slot, id) {
+  battleAnime[slot-1] = animeDB.find(a => a.id == id) || null;
+  const preview = document.getElementById('battlePreview' + slot);
+  const slotEl = document.getElementById('battleSlot' + slot);
+  if (!battleAnime[slot-1]) {
+    preview.classList.remove('visible');
+    slotEl.classList.remove('has-anime');
+    return;
+  }
+  const a = battleAnime[slot-1];
+  preview.innerHTML = `
+    <img class="battle-poster" src="${a.cover || FALLBACK_COVER}" alt="${a.title}" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+    <div class="battle-anime-name">${a.title}</div>
+    <div class="battle-stats">
+      <div class="battle-stat"><span class="battle-stat-label">Rating</span><span class="battle-stat-value">★${a.rating}</span></div>
+      <div class="battle-stat"><span class="battle-stat-label">Episodes</span><span class="battle-stat-value">${a.episodes}</span></div>
+      <div class="battle-stat"><span class="battle-stat-label">Genre</span><span class="battle-stat-value">${a.genre}</span></div>
+      <div class="battle-stat"><span class="battle-stat-label">Match</span><span class="battle-stat-value">${a.rec}%</span></div>
+    </div>
+  `;
+  preview.classList.add('visible');
+  slotEl.classList.add('has-anime');
+  document.getElementById('battleResult').classList.remove('visible');
+}
+function startBattle() {
+  const [a1, a2] = battleAnime;
+  if (!a1 || !a2) { showToast('⚔️ Pick two anime first!'); return; }
+  const score1 = a1.rating * 10 + a1.rec;
+  const score2 = a2.rating * 10 + a2.rec;
+  const winner = score1 >= score2 ? a1 : a2;
+  const margin = Math.abs(score1 - score2).toFixed(0);
+  const res = document.getElementById('battleResult');
+  res.innerHTML = `
+    <span class="crown">👑</span>
+    <div class="battle-winner-label">🦅 CORVUS WINNER</div>
+    <div class="battle-winner-name">${winner.title}</div>
+    <div class="battle-winner-sub">${winner.genre} • ★${winner.rating} • ${winner.rec}% match</div>
+    <div style="margin-top:16px;color:var(--muted);font-size:0.82rem;">Winning by a score margin of ${margin} points</div>
+  `;
+  // Update stat highlights
+  const isA1Winner = winner.id === a1.id;
+  [1, 2].forEach(slot => {
+    const isWinner = (slot === 1 && isA1Winner) || (slot === 2 && !isA1Winner);
+    const preview = document.getElementById('battlePreview' + slot);
+    preview.querySelectorAll('.battle-stat-value').forEach(v => {
+      v.classList.toggle('winner', isWinner);
+    });
+  });
+  res.classList.add('visible');
+  res.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// =============================================
+// HIDDEN GEMS
+// =============================================
+function renderGems() {
+  document.getElementById('gemsCarousel').innerHTML = hiddenGems.map(g => `
+    <div class="gem-card" onclick="showToast('💎 ${g.title} — ${g.desc}')">
+      <div class="gem-poster">
+        <img src="${g.cover || FALLBACK_COVER}" alt="${g.title}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+        <span class="gem-badge">Hidden Gem</span>
+        <span class="gem-score">💎 ${g.score}</span>
+      </div>
+      <div class="gem-info">
+        <div class="gem-title">${g.title}</div>
+        <div class="gem-genre">${g.genre} • ★${g.rating}</div>
+        <div class="gem-desc">${g.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function scrollGems(dir) {
+  const carousel = document.getElementById('gemsCarousel');
+  carousel.scrollBy({ left: dir * 440, behavior:'smooth' });
+}
+
+// =============================================
+// COMMUNITY
+// =============================================
+function renderCommunity() {
+  document.getElementById('communityReviews').innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar">${r.initial}</div>
+        <div>
+          <div class="reviewer-name">${r.user}</div>
+          <div class="review-anime">reviewed ${r.anime}</div>
+        </div>
+        <div class="review-stars" style="margin-left:auto">${'★'.repeat(r.rating)}</div>
+      </div>
+      <div class="review-text">"${r.text}"</div>
+    </div>
+  `).join('');
+
+  const trending = ['Frieren S2 Predictions 🔥', 'Hidden Gems Recommendations', 'Bocchi Real-Life Locations', 'Best Slice of Life 2025', 'Dungeon Meshi Recipes'];
+  document.getElementById('trendingTopics').innerHTML = trending.map((t,i) => `
+    <div class="trending-item">
+      <div class="trending-rank">${i+1}</div>
+      <div class="trending-name">${t}</div>
+      <div class="trending-badge">Hot</div>
+    </div>
+  `).join('');
+
+  const picks = [
+    {title:'Odd Taxi', votes:2341},
+    {title:'Run with the Wind', votes:1987},
+    {title:'Frieren: Beyond Journey\'s End', votes:4521},
+    {title:'Bocchi the Rock!', votes:3102}
+  ];
+  document.getElementById('communityPicks').innerHTML = picks.map((p,i) => {
+    const found = animeDB.find(a => a.title.toLowerCase().includes(p.title.toLowerCase()) || p.title.toLowerCase().includes(a.title.toLowerCase()));
+    const cover = (found && found.cover) || FALLBACK_COVER;
+    return `
+    <div class="trending-item">
+      <div class="trending-rank">${i+1}</div>
+      <img class="community-pick-thumb" src="${cover}" alt="${p.title}" onerror="this.onerror=null;this.src=FALLBACK_COVER;">
+      <div class="trending-name">${p.title}</div>
+      <div class="trending-badge">${p.votes.toLocaleString()}</div>
+    </div>
+  `;}).join('');
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// =============================================
+// SCROLL REVEAL
+// =============================================
+function initScrollReveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// =============================================
+// NAV SCROLL
+// =============================================
+function initNavScroll() {
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    // Update active link
+    const sections = ['home','anime','genres','battle','gems','community','about'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+}
+
+// =============================================
+// MOBILE MENU
+// =============================================
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  const isOpen = menu.classList.toggle('open');
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+  ham.style.opacity = isOpen ? '0.6' : '1';
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    document.getElementById('watchlistOverlay').classList.remove('open');
+    closeMenu();
+    document.body.style.overflow = '';
+  }
+});
+</script>
+</body>
+</html>
